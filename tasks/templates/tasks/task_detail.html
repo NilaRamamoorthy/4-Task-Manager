@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+
+{% block title %}Task Details{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <h2>{{ object.title }}</h2>
+
+        <p><strong>Description:</strong> {{ object.description }}</p>
+        <p><strong>Due Date:</strong> {{ object.due_date }}</p>
+        <p><strong>Status:</strong>
+            {% if object.is_completed %}
+                Completed
+            {% else %}
+                Pending
+            {% endif %}
+        </p>
+
+        <a href="{% url 'tasks:task_update' object.pk %}" class="btn btn-warning">Edit</a>
+        <a href="{% url 'tasks:task_delete' object.pk %}" class="btn btn-danger">Delete</a>
+        <a href="{% url 'tasks:task_list' %}" class="btn btn-secondary">Back to Tasks</a>
+    </div>
+</div>
+{% endblock %}
